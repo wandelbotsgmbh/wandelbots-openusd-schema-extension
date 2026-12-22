@@ -50,11 +50,11 @@ class SdfAssetPath;
 // GHOSTOBJECTAPI                                                             //
 // -------------------------------------------------------------------------- //
 
-/// \class WandelbotsNOVAGhostObjectAPI
+/// \class WandelbotsNOVASchemaGhostObjectAPI
 ///
-/// Defines a ghost object created from a tool and tcp.
+/// Shows baked tool geometry for a pose; apply with PoseAPI.
 ///
-class WandelbotsNOVAGhostObjectAPI : public UsdAPISchemaBase
+class WandelbotsNOVASchemaGhostObjectAPI : public UsdAPISchemaBase
 {
 public:
     /// Compile time constant representing what kind of schema this class is.
@@ -62,26 +62,26 @@ public:
     /// \sa UsdSchemaKind
     static const UsdSchemaKind schemaKind = UsdSchemaKind::SingleApplyAPI;
 
-    /// Construct a WandelbotsNOVAGhostObjectAPI on UsdPrim \p prim .
-    /// Equivalent to WandelbotsNOVAGhostObjectAPI::Get(prim.GetStage(), prim.GetPath())
+    /// Construct a WandelbotsNOVASchemaGhostObjectAPI on UsdPrim \p prim .
+    /// Equivalent to WandelbotsNOVASchemaGhostObjectAPI::Get(prim.GetStage(), prim.GetPath())
     /// for a \em valid \p prim, but will not immediately throw an error for
     /// an invalid \p prim
-    explicit WandelbotsNOVAGhostObjectAPI(const UsdPrim& prim=UsdPrim())
+    explicit WandelbotsNOVASchemaGhostObjectAPI(const UsdPrim& prim=UsdPrim())
         : UsdAPISchemaBase(prim)
     {
     }
 
-    /// Construct a WandelbotsNOVAGhostObjectAPI on the prim held by \p schemaObj .
-    /// Should be preferred over WandelbotsNOVAGhostObjectAPI(schemaObj.GetPrim()),
+    /// Construct a WandelbotsNOVASchemaGhostObjectAPI on the prim held by \p schemaObj .
+    /// Should be preferred over WandelbotsNOVASchemaGhostObjectAPI(schemaObj.GetPrim()),
     /// as it preserves SchemaBase state.
-    explicit WandelbotsNOVAGhostObjectAPI(const UsdSchemaBase& schemaObj)
+    explicit WandelbotsNOVASchemaGhostObjectAPI(const UsdSchemaBase& schemaObj)
         : UsdAPISchemaBase(schemaObj)
     {
     }
 
     /// Destructor.
     WANDELBOTSNOVASCHEMA_API
-    virtual ~WandelbotsNOVAGhostObjectAPI();
+    virtual ~WandelbotsNOVASchemaGhostObjectAPI();
 
     /// Return a vector of names of all pre-declared attributes for this schema
     /// class and all its ancestor classes.  Does not include attributes that
@@ -90,17 +90,17 @@ public:
     static const TfTokenVector &
     GetSchemaAttributeNames(bool includeInherited=true);
 
-    /// Return a WandelbotsNOVAGhostObjectAPI holding the prim adhering to this
+    /// Return a WandelbotsNOVASchemaGhostObjectAPI holding the prim adhering to this
     /// schema at \p path on \p stage.  If no prim exists at \p path on
     /// \p stage, or if the prim at that path does not adhere to this schema,
     /// return an invalid schema object.  This is shorthand for the following:
     ///
     /// \code
-    /// WandelbotsNOVAGhostObjectAPI(stage->GetPrimAtPath(path));
+    /// WandelbotsNOVASchemaGhostObjectAPI(stage->GetPrimAtPath(path));
     /// \endcode
     ///
     WANDELBOTSNOVASCHEMA_API
-    static WandelbotsNOVAGhostObjectAPI
+    static WandelbotsNOVASchemaGhostObjectAPI
     Get(const UsdStagePtr &stage, const SdfPath &path);
 
 
@@ -128,8 +128,8 @@ public:
     /// This information is stored by adding "GhostObjectAPI" to the 
     /// token-valued, listOp metadata \em apiSchemas on the prim.
     /// 
-    /// \return A valid WandelbotsNOVAGhostObjectAPI object is returned upon success. 
-    /// An invalid (or empty) WandelbotsNOVAGhostObjectAPI object is returned upon 
+    /// \return A valid WandelbotsNOVASchemaGhostObjectAPI object is returned upon success. 
+    /// An invalid (or empty) WandelbotsNOVASchemaGhostObjectAPI object is returned upon 
     /// failure. See \ref UsdPrim::ApplyAPI() for conditions 
     /// resulting in failure. 
     /// 
@@ -140,7 +140,7 @@ public:
     /// \sa UsdPrim::RemoveAPI()
     ///
     WANDELBOTSNOVASCHEMA_API
-    static WandelbotsNOVAGhostObjectAPI 
+    static WandelbotsNOVASchemaGhostObjectAPI 
     Apply(const UsdPrim &prim);
 
 protected:
@@ -166,7 +166,7 @@ public:
     // --------------------------------------------------------------------- //
     // SOURCETCP 
     // --------------------------------------------------------------------- //
-    /// Defines the tcp which was used from the reference tool.
+    /// Deprecated, use wandelbots:nova:pose:tcp. The tcp which was used from the reference tool.
     ///
     WANDELBOTSNOVASCHEMA_API
     UsdRelationship GetSourceTcpRel() const;

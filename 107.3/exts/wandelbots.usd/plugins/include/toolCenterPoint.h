@@ -28,7 +28,7 @@
 
 #include "pxr/pxr.h"
 #include ".//api.h"
-#include "pxr/usd/usdGeom/xformable.h"
+#include ".//frame.h"
 #include "pxr/usd/usd/prim.h"
 #include "pxr/usd/usd/stage.h"
 
@@ -49,11 +49,11 @@ class SdfAssetPath;
 // TOOLCENTERPOINT                                                            //
 // -------------------------------------------------------------------------- //
 
-/// \class WandelbotsNOVAToolCenterPoint
+/// \class WandelbotsNOVASchemaToolCenterPoint
 ///
-/// Defines a tool center point (tcp).
+/// A tool center point: a Frame on the tool. Its identifier is the NOVA TCP name; empty = the prim name.
 ///
-class WandelbotsNOVAToolCenterPoint : public UsdGeomXformable
+class WandelbotsNOVASchemaToolCenterPoint : public WandelbotsNOVASchemaFrame
 {
 public:
     /// Compile time constant representing what kind of schema this class is.
@@ -61,26 +61,26 @@ public:
     /// \sa UsdSchemaKind
     static const UsdSchemaKind schemaKind = UsdSchemaKind::ConcreteTyped;
 
-    /// Construct a WandelbotsNOVAToolCenterPoint on UsdPrim \p prim .
-    /// Equivalent to WandelbotsNOVAToolCenterPoint::Get(prim.GetStage(), prim.GetPath())
+    /// Construct a WandelbotsNOVASchemaToolCenterPoint on UsdPrim \p prim .
+    /// Equivalent to WandelbotsNOVASchemaToolCenterPoint::Get(prim.GetStage(), prim.GetPath())
     /// for a \em valid \p prim, but will not immediately throw an error for
     /// an invalid \p prim
-    explicit WandelbotsNOVAToolCenterPoint(const UsdPrim& prim=UsdPrim())
-        : UsdGeomXformable(prim)
+    explicit WandelbotsNOVASchemaToolCenterPoint(const UsdPrim& prim=UsdPrim())
+        : WandelbotsNOVASchemaFrame(prim)
     {
     }
 
-    /// Construct a WandelbotsNOVAToolCenterPoint on the prim held by \p schemaObj .
-    /// Should be preferred over WandelbotsNOVAToolCenterPoint(schemaObj.GetPrim()),
+    /// Construct a WandelbotsNOVASchemaToolCenterPoint on the prim held by \p schemaObj .
+    /// Should be preferred over WandelbotsNOVASchemaToolCenterPoint(schemaObj.GetPrim()),
     /// as it preserves SchemaBase state.
-    explicit WandelbotsNOVAToolCenterPoint(const UsdSchemaBase& schemaObj)
-        : UsdGeomXformable(schemaObj)
+    explicit WandelbotsNOVASchemaToolCenterPoint(const UsdSchemaBase& schemaObj)
+        : WandelbotsNOVASchemaFrame(schemaObj)
     {
     }
 
     /// Destructor.
     WANDELBOTSNOVASCHEMA_API
-    virtual ~WandelbotsNOVAToolCenterPoint();
+    virtual ~WandelbotsNOVASchemaToolCenterPoint();
 
     /// Return a vector of names of all pre-declared attributes for this schema
     /// class and all its ancestor classes.  Does not include attributes that
@@ -89,17 +89,17 @@ public:
     static const TfTokenVector &
     GetSchemaAttributeNames(bool includeInherited=true);
 
-    /// Return a WandelbotsNOVAToolCenterPoint holding the prim adhering to this
+    /// Return a WandelbotsNOVASchemaToolCenterPoint holding the prim adhering to this
     /// schema at \p path on \p stage.  If no prim exists at \p path on
     /// \p stage, or if the prim at that path does not adhere to this schema,
     /// return an invalid schema object.  This is shorthand for the following:
     ///
     /// \code
-    /// WandelbotsNOVAToolCenterPoint(stage->GetPrimAtPath(path));
+    /// WandelbotsNOVASchemaToolCenterPoint(stage->GetPrimAtPath(path));
     /// \endcode
     ///
     WANDELBOTSNOVASCHEMA_API
-    static WandelbotsNOVAToolCenterPoint
+    static WandelbotsNOVASchemaToolCenterPoint
     Get(const UsdStagePtr &stage, const SdfPath &path);
 
     /// Attempt to ensure a \a UsdPrim adhering to this schema at \p path
@@ -125,7 +125,7 @@ public:
     /// the opinion at the current EditTarget.
     ///
     WANDELBOTSNOVASCHEMA_API
-    static WandelbotsNOVAToolCenterPoint
+    static WandelbotsNOVASchemaToolCenterPoint
     Define(const UsdStagePtr &stage, const SdfPath &path);
 
 protected:

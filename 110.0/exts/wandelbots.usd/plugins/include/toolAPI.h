@@ -33,11 +33,11 @@ class SdfAssetPath;
 // TOOLAPI                                                                    //
 // -------------------------------------------------------------------------- //
 
-/// \class WandelbotsNOVAToolAPI
+/// \class WandelbotsNOVASchemaToolAPI
 ///
-/// Defines a connector to NOVA motion group api.
+/// Marks a tool attached to a motion group.
 ///
-class WandelbotsNOVAToolAPI : public UsdAPISchemaBase
+class WandelbotsNOVASchemaToolAPI : public UsdAPISchemaBase
 {
 public:
     /// Compile time constant representing what kind of schema this class is.
@@ -45,26 +45,26 @@ public:
     /// \sa UsdSchemaKind
     static const UsdSchemaKind schemaKind = UsdSchemaKind::SingleApplyAPI;
 
-    /// Construct a WandelbotsNOVAToolAPI on UsdPrim \p prim .
-    /// Equivalent to WandelbotsNOVAToolAPI::Get(prim.GetStage(), prim.GetPath())
+    /// Construct a WandelbotsNOVASchemaToolAPI on UsdPrim \p prim .
+    /// Equivalent to WandelbotsNOVASchemaToolAPI::Get(prim.GetStage(), prim.GetPath())
     /// for a \em valid \p prim, but will not immediately throw an error for
     /// an invalid \p prim
-    explicit WandelbotsNOVAToolAPI(const UsdPrim& prim=UsdPrim())
+    explicit WandelbotsNOVASchemaToolAPI(const UsdPrim& prim=UsdPrim())
         : UsdAPISchemaBase(prim)
     {
     }
 
-    /// Construct a WandelbotsNOVAToolAPI on the prim held by \p schemaObj .
-    /// Should be preferred over WandelbotsNOVAToolAPI(schemaObj.GetPrim()),
+    /// Construct a WandelbotsNOVASchemaToolAPI on the prim held by \p schemaObj .
+    /// Should be preferred over WandelbotsNOVASchemaToolAPI(schemaObj.GetPrim()),
     /// as it preserves SchemaBase state.
-    explicit WandelbotsNOVAToolAPI(const UsdSchemaBase& schemaObj)
+    explicit WandelbotsNOVASchemaToolAPI(const UsdSchemaBase& schemaObj)
         : UsdAPISchemaBase(schemaObj)
     {
     }
 
     /// Destructor.
     WANDELBOTSNOVASCHEMA_API
-    virtual ~WandelbotsNOVAToolAPI();
+    virtual ~WandelbotsNOVASchemaToolAPI();
 
     /// Return a vector of names of all pre-declared attributes for this schema
     /// class and all its ancestor classes.  Does not include attributes that
@@ -73,17 +73,17 @@ public:
     static const TfTokenVector &
     GetSchemaAttributeNames(bool includeInherited=true);
 
-    /// Return a WandelbotsNOVAToolAPI holding the prim adhering to this
+    /// Return a WandelbotsNOVASchemaToolAPI holding the prim adhering to this
     /// schema at \p path on \p stage.  If no prim exists at \p path on
     /// \p stage, or if the prim at that path does not adhere to this schema,
     /// return an invalid schema object.  This is shorthand for the following:
     ///
     /// \code
-    /// WandelbotsNOVAToolAPI(stage->GetPrimAtPath(path));
+    /// WandelbotsNOVASchemaToolAPI(stage->GetPrimAtPath(path));
     /// \endcode
     ///
     WANDELBOTSNOVASCHEMA_API
-    static WandelbotsNOVAToolAPI
+    static WandelbotsNOVASchemaToolAPI
     Get(const UsdStagePtr &stage, const SdfPath &path);
 
 
@@ -111,8 +111,8 @@ public:
     /// This information is stored by adding "ToolAPI" to the 
     /// token-valued, listOp metadata \em apiSchemas on the prim.
     /// 
-    /// \return A valid WandelbotsNOVAToolAPI object is returned upon success. 
-    /// An invalid (or empty) WandelbotsNOVAToolAPI object is returned upon 
+    /// \return A valid WandelbotsNOVASchemaToolAPI object is returned upon success. 
+    /// An invalid (or empty) WandelbotsNOVASchemaToolAPI object is returned upon 
     /// failure. See \ref UsdPrim::ApplyAPI() for conditions 
     /// resulting in failure. 
     /// 
@@ -123,7 +123,7 @@ public:
     /// \sa UsdPrim::RemoveAPI()
     ///
     WANDELBOTSNOVASCHEMA_API
-    static WandelbotsNOVAToolAPI 
+    static WandelbotsNOVASchemaToolAPI 
     Apply(const UsdPrim &prim);
 
 protected:

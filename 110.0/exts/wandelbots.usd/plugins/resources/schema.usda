@@ -10,7 +10,7 @@ over "GLOBAL" (
     customData = {
         string libraryName   = "wandelbotsNOVASchema"
         string libraryPath   = "./"
-        string libraryPrefix = "WandelbotsNOVA"
+        string libraryPrefix = "WandelbotsNOVASchema"
     }
 ) {
 }
@@ -23,14 +23,6 @@ class "MotionGroupAPI" (
 
     doc = """Defines a connector to NOVA motion group api."""
 ) {
-    bool wandelbots:nova:motionGroup:enabled = true (
-        customData = {
-            string apiName = "enabled"
-        }
-
-        doc = """Defines wether the motion group should be simulated or establish a connection to nova."""
-    )
-
     string wandelbots:nova:motionGroup:cell = "" (
         customData = {
             string apiName = "cell"
@@ -102,7 +94,7 @@ class "ToolAPI" (
         token apiSchemaType = "singleApply"
     }
 
-    doc = """Defines a connector to NOVA motion group api."""
+    doc = """Marks a tool attached to a motion group."""
 ) {
     rel wandelbots:nova:tool:linkBody (
         customData = {
@@ -119,23 +111,839 @@ class "GhostObjectAPI" (
         token apiSchemaType = "singleApply"
     }
 
-    doc = """Defines a ghost object created from a tool and tcp."""
+    doc = """Shows baked tool geometry for a pose; apply with PoseAPI."""
 ) {
     rel wandelbots:nova:ghostObject:sourceTcp (
         customData = {
             string apiName = "SourceTcp"
         }
 
-        doc = """Defines the tcp which was used from the reference tool."""
+        doc = """Deprecated, use wandelbots:nova:pose:tcp. The tcp which was used from the reference tool."""
+    )
+}
+
+class WandelbotsNOVAFrame "WandelbotsNOVAFrame" (
+    inherits = </Xformable>
+    customData = {
+        string className = "Frame"
+    }
+
+    doc = """A named frame; its world transform is the frame. Frames nest by prim hierarchy."""
+) {
+    uniform int wandelbots:nova:frame:schemaVersion = 0 (
+        customData = {
+            string apiName = "schemaVersion"
+        }
+
+        doc = """Schema revision the values were written with; 0 = not authored."""
+    )
+
+    string wandelbots:nova:frame:name = "" (
+        customData = {
+            string apiName = "name"
+        }
+
+        doc = """Display name of the frame."""
+    )
+
+    string wandelbots:nova:frame:identifier = "" (
+        customData = {
+            string apiName = "identifier"
+        }
+
+        doc = """Optional NOVA frame identifier, empty = none."""
+    )
+
+    rel wandelbots:nova:frame:referenceFrame (
+        customData = {
+            string apiName = "referenceFrame"
+        }
+
+        doc = """Frame this frame is placed in. No target = world; not authored = the nearest Frame ancestor, else world. See Overview.md."""
     )
 }
 
 class ToolCenterPoint "ToolCenterPoint" (
-    inherits = </Xformable>
-    doc = """Defines a tool center point (tcp)."""
-
+    inherits = </WandelbotsNOVAFrame>
     customData = {
         string className = "ToolCenterPoint"
     }
+
+    doc = """A tool center point: a Frame on the tool. Its identifier is the NOVA TCP name; empty = the prim name."""
 ) {
+}
+
+class "WandelbotsNOVAPoseAPI" (
+    inherits = </APISchemaBase>
+    customData = {
+        token apiSchemaType = "singleApply"
+        string className = "PoseAPI"
+    }
+
+    doc = """Marks an Xformable as a TCP target pose; its world transform is the pose."""
+) {
+    uniform int wandelbots:nova:pose:schemaVersion = 0 (
+        customData = {
+            string apiName = "schemaVersion"
+        }
+
+        doc = """Schema revision the values were written with; 0 = not authored."""
+    )
+
+    string wandelbots:nova:pose:name = "" (
+        customData = {
+            string apiName = "name"
+        }
+
+        doc = """Display name of the pose."""
+    )
+
+    string wandelbots:nova:pose:description = "" (
+        customData = {
+            string apiName = "description"
+        }
+
+        doc = """Free text about the pose."""
+    )
+
+    rel wandelbots:nova:pose:tcp (
+        customData = {
+            string apiName = "tcp"
+        }
+
+        doc = """ToolCenterPoint placed at this pose. With no target, tcpIdentifier names the TCP."""
+    )
+
+    string wandelbots:nova:pose:tcpIdentifier = "" (
+        customData = {
+            string apiName = "tcpIdentifier"
+        }
+
+        doc = """NOVA TCP name, used when the tcp relationship has no target, for a TCP that has no prim on the stage. Empty = none."""
+    )
+
+    rel wandelbots:nova:pose:motionGroup (
+        customData = {
+            string apiName = "motionGroup"
+        }
+
+        doc = """Prim with MotionGroupAPI that is meant to reach the pose."""
+    )
+
+    rel wandelbots:nova:pose:referenceFrame (
+        customData = {
+            string apiName = "referenceFrame"
+        }
+
+        doc = """Frame the pose is expressed in. No target = world; not authored = the nearest Frame ancestor, else world. See Overview.md."""
+    )
+
+    double[] wandelbots:nova:pose:preferredJointPositions = [] (
+        customData = {
+            string apiName = "preferredJointPositions"
+        }
+
+        doc = """Joint positions that reach the pose, one per joint: radians for a revolute joint, millimeters for a linear joint; empty = none."""
+    )
+
+    token wandelbots:nova:pose:preferredShoulderBranch = "" (
+        customData = {
+            string apiName = "preferredShoulderBranch"
+        }
+
+        doc = """Preferred shoulder branch of the kinematic configuration, kept next to the joint positions. Open set, current examples: front, back. Empty = none."""
+    )
+
+    token wandelbots:nova:pose:preferredElbowBranch = "" (
+        customData = {
+            string apiName = "preferredElbowBranch"
+        }
+
+        doc = """Preferred elbow branch of the kinematic configuration, kept next to the joint positions. Open set, current examples: up, down. Empty = none."""
+    )
+
+    token wandelbots:nova:pose:preferredWristBranch = "" (
+        customData = {
+            string apiName = "preferredWristBranch"
+        }
+
+        doc = """Preferred wrist branch of the kinematic configuration, kept next to the joint positions. Open set, current examples: flip, noFlip. Empty = none."""
+    )
+}
+
+class "WandelbotsNOVAPoseLimitsAPI" (
+    inherits = </APISchemaBase>
+    customData = {
+        token apiSchemaType = "singleApply"
+        string className = "PoseLimitsAPI"
+    }
+
+    doc = """How far a pose may differ from its reference: a translation box, a radial distance, and swing and twist around the approach axis. A limit that is not authored is free. See Overview.md for the exact rules."""
+) {
+    uniform int wandelbots:nova:poseLimits:schemaVersion = 0 (
+        customData = {
+            string apiName = "schemaVersion"
+        }
+
+        doc = """Schema revision the values were written with; 0 = not authored."""
+    )
+
+    rel wandelbots:nova:poseLimits:reference (
+        customData = {
+            string apiName = "reference"
+        }
+
+        doc = """Prim whose transform is the zero of the limits, for example the pose from CAD. Not authored = the pose itself."""
+    )
+
+    rel wandelbots:nova:poseLimits:basedOn (
+        customData = {
+            string apiName = "basedOn"
+        }
+
+        doc = """A prim with PoseLimitsAPI, usually a preset. Every limit and the approach axis not authored here are read from it, and from its own basedOn in turn. A cycle is an error."""
+    )
+
+    token wandelbots:nova:poseLimits:approachAxis = "Z" (
+        allowedTokens = ["X", "Y", "Z"]
+        customData = {
+            string apiName = "approachAxis"
+        }
+
+        doc = """Axis of the reference frame that swing and twist and the radial distance are measured around, usually the direction the tool approaches along."""
+    )
+
+    double3 wandelbots:nova:poseLimits:translationLowerMillimeters = (-inf, -inf, -inf) (
+        customData = {
+            string apiName = "translationLowerMillimeters"
+        }
+
+        doc = """Lowest offset along X, Y and Z of the reference frame, in millimeters. -inf frees an axis."""
+    )
+
+    double3 wandelbots:nova:poseLimits:translationUpperMillimeters = (inf, inf, inf) (
+        customData = {
+            string apiName = "translationUpperMillimeters"
+        }
+
+        doc = """Highest offset along X, Y and Z of the reference frame, in millimeters. inf frees an axis; equal lower and upper values lock it."""
+    )
+
+    double wandelbots:nova:poseLimits:radialDistanceLimitMillimeters = inf (
+        customData = {
+            string apiName = "radialDistanceLimitMillimeters"
+        }
+
+        doc = """Largest distance of the offset from the approach axis line, in millimeters: a cylinder around the axis. Holds together with the translation box."""
+    )
+
+    double2 wandelbots:nova:poseLimits:swingLowerRadians = (-inf, -inf) (
+        customData = {
+            string apiName = "swingLowerRadians"
+        }
+
+        doc = """Largest lean of the approach axis towards the negative side of each swing axis, in radians, 0 or below."""
+    )
+
+    double2 wandelbots:nova:poseLimits:swingUpperRadians = (inf, inf) (
+        customData = {
+            string apiName = "swingUpperRadians"
+        }
+
+        doc = """Largest lean of the approach axis towards the positive side of each swing axis, in radians, 0 or above."""
+    )
+
+    double wandelbots:nova:poseLimits:twistLowerRadians = -inf (
+        customData = {
+            string apiName = "twistLowerRadians"
+        }
+
+        doc = """Lowest twist about the approach axis, in radians. A range across pi has an upper value above pi."""
+    )
+
+    double wandelbots:nova:poseLimits:twistUpperRadians = inf (
+        customData = {
+            string apiName = "twistUpperRadians"
+        }
+
+        doc = """Highest twist, in radians; see twistLowerRadians."""
+    )
+}
+
+class WandelbotsNOVACommandRoutine "WandelbotsNOVACommandRoutine" (
+    inherits = </Typed>
+    customData = {
+        string className = "CommandRoutine"
+    }
+
+    doc = """An ordered command routine; its commands run in the order of the commands relationship. Apply MotionSettingsAPI to set defaults for its moves."""
+) {
+    uniform int wandelbots:nova:cr:schemaVersion = 0 (
+        customData = {
+            string apiName = "schemaVersion"
+        }
+
+        doc = """Schema revision the values were written with; 0 = not authored."""
+    )
+
+    string wandelbots:nova:cr:name = "" (
+        customData = {
+            string apiName = "name"
+        }
+
+        doc = """Display name of the routine."""
+    )
+
+    rel wandelbots:nova:cr:commands (
+        customData = {
+            string apiName = "commands"
+        }
+
+        doc = """Ordered list of command prims (subclasses of Command); the order of the targets is the run order."""
+    )
+
+    rel wandelbots:nova:cr:motionGroup (
+        customData = {
+            string apiName = "motionGroup"
+        }
+
+        doc = """Prim with MotionGroupAPI that runs the routine."""
+    )
+
+    rel wandelbots:nova:cr:tcp (
+        customData = {
+            string apiName = "tcp"
+        }
+
+        doc = """ToolCenterPoint the routine moves. With no target, tcpIdentifier names the TCP."""
+    )
+
+    string wandelbots:nova:cr:tcpIdentifier = "" (
+        customData = {
+            string apiName = "tcpIdentifier"
+        }
+
+        doc = """NOVA TCP name, used when the tcp relationship has no target, for a TCP that has no prim on the stage. Empty = none."""
+    )
+}
+
+class "WandelbotsNOVACRCommand" (
+    inherits = </Typed>
+    customData = {
+        string className = "CRCommand"
+    }
+
+    doc = """Abstract base of the commands of a CommandRoutine; the routine's commands relationship holds the order. A consumer can add its own command types as subclasses."""
+) {
+    uniform int wandelbots:nova:cr:command:schemaVersion = 0 (
+        customData = {
+            string apiName = "schemaVersion"
+        }
+
+        doc = """Schema revision the values were written with; 0 = not authored."""
+    )
+
+    rel wandelbots:nova:cr:command:motionGroup (
+        customData = {
+            string apiName = "motionGroup"
+        }
+
+        doc = """Motion group this command runs on, for routines that drive several, such as a robot and an external axis. Not authored: the routine's motionGroup."""
+    )
+
+    rel wandelbots:nova:cr:command:tcp (
+        customData = {
+            string apiName = "tcp"
+        }
+
+        doc = """ToolCenterPoint this command uses. Not authored: tcpIdentifier, then the routine's TCP."""
+    )
+
+    string wandelbots:nova:cr:command:tcpIdentifier = "" (
+        customData = {
+            string apiName = "tcpIdentifier"
+        }
+
+        doc = """NOVA name of the TCP this command uses, when it has no prim on the stage. Empty = the routine's TCP."""
+    )
+}
+
+class WandelbotsNOVACRMoveCommand "WandelbotsNOVACRMoveCommand" (
+    inherits = </WandelbotsNOVACRCommand>
+    customData = {
+        string className = "CRMoveCommand"
+    }
+
+    doc = """Moves the TCP to a pose or the joints to positions. Apply MotionSettingsAPI to override the routine's motion settings."""
+) {
+    token wandelbots:nova:cr:command:motionType = "" (
+        customData = {
+            string apiName = "motionType"
+        }
+
+        doc = """How the robot moves. Open set: jointPointToPoint, cartesianPointToPoint, linear, circular, spline. Empty = not set."""
+    )
+
+    rel wandelbots:nova:cr:command:target (
+        customData = {
+            string apiName = "target"
+        }
+
+        doc = """Pose (prim with PoseAPI) or other prim the move goes to: any Xformable; a Frame adds a name and a NOVA identifier."""
+    )
+
+    rel wandelbots:nova:cr:command:via (
+        customData = {
+            string apiName = "via"
+        }
+
+        doc = """Poses the move passes through, in order: one pose for a circular move, the control poses for a spline. Same prims as target."""
+    )
+
+    double[] wandelbots:nova:cr:command:viaPathParameters = [] (
+        customData = {
+            string apiName = "viaPathParameters"
+        }
+
+        doc = """Path parameter of each via pose of a spline, in the order of via; empty = none."""
+    )
+
+    double[] wandelbots:nova:cr:command:targetJointPositions = [] (
+        customData = {
+            string apiName = "targetJointPositions"
+        }
+
+        doc = """Target joint positions instead of a target, one per joint: radians for a revolute joint, millimeters for a linear joint; empty = none."""
+    )
+}
+
+class "WandelbotsNOVACRIoCommand" (
+    inherits = </WandelbotsNOVACRCommand>
+    customData = {
+        string className = "CRIoCommand"
+    }
+
+    doc = """Abstract base of the IO commands: the IO and a value typed by valueType."""
+) {
+    string wandelbots:nova:cr:command:ioName = "" (
+        customData = {
+            string apiName = "ioName"
+        }
+
+        doc = """Name of the IO."""
+    )
+
+    token wandelbots:nova:cr:command:ioOrigin = "controller" (
+        customData = {
+            string apiName = "ioOrigin"
+        }
+
+        doc = """Where the IO lives. Open set, current examples: controller, busIo."""
+    )
+
+    token wandelbots:nova:cr:command:valueType = "bool" (
+        customData = {
+            string apiName = "valueType"
+        }
+
+        doc = """Type of the IO; says which value attribute holds the value. Open set; the defined values are bool, integer and float."""
+    )
+
+    bool wandelbots:nova:cr:command:boolValue = false (
+        customData = {
+            string apiName = "boolValue"
+        }
+
+        doc = """Value when valueType is bool."""
+    )
+
+    int64 wandelbots:nova:cr:command:integerValue = 0 (
+        customData = {
+            string apiName = "integerValue"
+        }
+
+        doc = """Value when valueType is integer."""
+    )
+
+    double wandelbots:nova:cr:command:floatValue = 0 (
+        customData = {
+            string apiName = "floatValue"
+        }
+
+        doc = """Value when valueType is float."""
+    )
+}
+
+class WandelbotsNOVACRSetIoCommand "WandelbotsNOVACRSetIoCommand" (
+    inherits = </WandelbotsNOVACRIoCommand>
+    customData = {
+        string className = "CRSetIoCommand"
+    }
+
+    doc = """Sets an IO to a value."""
+) {
+}
+
+class WandelbotsNOVACRWaitForIoCommand "WandelbotsNOVACRWaitForIoCommand" (
+    inherits = </WandelbotsNOVACRIoCommand>
+    customData = {
+        string className = "CRWaitForIoCommand"
+    }
+
+    doc = """Waits until the IO compares true with the value, or until the condition holds."""
+) {
+    token wandelbots:nova:cr:command:comparison = "equal" (
+        customData = {
+            string apiName = "comparison"
+        }
+
+        doc = """How the IO is compared with the value. Open set, current examples: equal, notEqual, greater, greaterOrEqual, less, lessOrEqual."""
+    )
+
+    rel wandelbots:nova:cr:command:condition (
+        customData = {
+            string apiName = "condition"
+        }
+
+        doc = """IoCondition prim, usually a child of this command. With a target it replaces the single comparison of ioName, value and comparison."""
+    )
+
+    int wandelbots:nova:cr:command:timeoutMilliseconds = -1 (
+        customData = {
+            string apiName = "timeoutMilliseconds"
+        }
+
+        doc = """Time to wait at most in milliseconds; negative = no timeout."""
+    )
+}
+
+class WandelbotsNOVACRPauseOnIoCommand "WandelbotsNOVACRPauseOnIoCommand" (
+    inherits = </WandelbotsNOVACRIoCommand>
+    customData = {
+        string className = "CRPauseOnIoCommand"
+    }
+
+    doc = """Pauses the motion while the IO compares true with the value, or while the condition holds."""
+) {
+    token wandelbots:nova:cr:command:comparison = "equal" (
+        customData = {
+            string apiName = "comparison"
+        }
+
+        doc = """How the IO is compared with the value. Open set, current examples: equal, notEqual, greater, greaterOrEqual, less, lessOrEqual."""
+    )
+
+    rel wandelbots:nova:cr:command:condition (
+        customData = {
+            string apiName = "condition"
+        }
+
+        doc = """IoCondition prim, usually a child of this command. With a target it replaces the single comparison of ioName, value and comparison."""
+    )
+}
+
+class WandelbotsNOVACRIoCondition "WandelbotsNOVACRIoCondition" (
+    inherits = </Typed>
+    customData = {
+        string className = "CRIoCondition"
+    }
+
+    doc = """A node of an IO condition tree. A comparison node compares one IO with a value; allOf, anyOf and not combine the IoCondition children of the prim."""
+) {
+    uniform int wandelbots:nova:cr:ioCondition:schemaVersion = 0 (
+        customData = {
+            string apiName = "schemaVersion"
+        }
+
+        doc = """Schema revision the values were written with; 0 = not authored."""
+    )
+
+    token wandelbots:nova:cr:ioCondition:operator = "comparison" (
+        allowedTokens = ["comparison", "allOf", "anyOf", "not"]
+        customData = {
+            string apiName = "operator"
+        }
+
+        doc = """comparison: compare the IO with the value. allOf, anyOf: all or any child holds. not: the one child does not hold."""
+    )
+
+    string wandelbots:nova:cr:ioCondition:ioName = "" (
+        customData = {
+            string apiName = "ioName"
+        }
+
+        doc = """Name of the IO."""
+    )
+
+    token wandelbots:nova:cr:ioCondition:ioOrigin = "controller" (
+        customData = {
+            string apiName = "ioOrigin"
+        }
+
+        doc = """Where the IO lives. Open set, current examples: controller, busIo."""
+    )
+
+    token wandelbots:nova:cr:ioCondition:valueType = "bool" (
+        customData = {
+            string apiName = "valueType"
+        }
+
+        doc = """Type of the IO; says which value attribute holds the value. Open set; the defined values are bool, integer and float."""
+    )
+
+    bool wandelbots:nova:cr:ioCondition:boolValue = false (
+        customData = {
+            string apiName = "boolValue"
+        }
+
+        doc = """Value when valueType is bool."""
+    )
+
+    int64 wandelbots:nova:cr:ioCondition:integerValue = 0 (
+        customData = {
+            string apiName = "integerValue"
+        }
+
+        doc = """Value when valueType is integer."""
+    )
+
+    double wandelbots:nova:cr:ioCondition:floatValue = 0 (
+        customData = {
+            string apiName = "floatValue"
+        }
+
+        doc = """Value when valueType is float."""
+    )
+
+    token wandelbots:nova:cr:ioCondition:comparison = "equal" (
+        customData = {
+            string apiName = "comparison"
+        }
+
+        doc = """How the IO is compared with the value. Open set, current examples: equal, notEqual, greater, greaterOrEqual, less, lessOrEqual."""
+    )
+}
+
+class WandelbotsNOVACRWaitCommand "WandelbotsNOVACRWaitCommand" (
+    inherits = </WandelbotsNOVACRCommand>
+    customData = {
+        string className = "CRWaitCommand"
+    }
+
+    doc = """Waits for a time."""
+) {
+    double wandelbots:nova:cr:command:durationSeconds = 0 (
+        customData = {
+            string apiName = "durationSeconds"
+        }
+
+        doc = """Duration in seconds."""
+    )
+}
+
+class WandelbotsNOVACRMarkerCommand "WandelbotsNOVACRMarkerCommand" (
+    inherits = </WandelbotsNOVACRCommand>
+    customData = {
+        string className = "CRMarkerCommand"
+    }
+
+    doc = """Marks a point in the routine."""
+) {
+    string wandelbots:nova:cr:command:markerName = "" (
+        customData = {
+            string apiName = "markerName"
+        }
+
+        doc = """Marker name, free text; empty = the prim name."""
+    )
+
+    string wandelbots:nova:cr:command:markerPayload = "" (
+        customData = {
+            string apiName = "markerPayload"
+        }
+
+        doc = """Data emitted with the marker, as a JSON object; empty = none."""
+    )
+}
+
+class "WandelbotsNOVACRAtTriggerAPI" (
+    inherits = </APISchemaBase>
+    customData = {
+        token apiSchemaType = "singleApply"
+        string className = "CRAtTriggerAPI"
+    }
+
+    doc = """Fires an IO or marker command at a point along a motion instead of at its place in the routine."""
+) {
+    uniform int wandelbots:nova:cr:atTrigger:schemaVersion = 0 (
+        customData = {
+            string apiName = "schemaVersion"
+        }
+
+        doc = """Schema revision the values were written with; 0 = not authored."""
+    )
+
+    token wandelbots:nova:cr:atTrigger:measure = "distance" (
+        customData = {
+            string apiName = "measure"
+        }
+
+        doc = """What the trigger counts. Open set; the defined values are distance, pathFraction and time."""
+    )
+
+    token wandelbots:nova:cr:atTrigger:reference = "next" (
+        allowedTokens = ["previous", "next"]
+        customData = {
+            string apiName = "reference"
+        }
+
+        doc = """Motion the distance or time refers to: previous or next. Not used for pathFraction."""
+    )
+
+    double wandelbots:nova:cr:atTrigger:distanceMillimeters = 0 (
+        customData = {
+            string apiName = "distanceMillimeters"
+        }
+
+        doc = """Distance along the motion in millimeters, for measure distance."""
+    )
+
+    double wandelbots:nova:cr:atTrigger:pathFraction = 0 (
+        customData = {
+            string apiName = "pathFraction"
+        }
+
+        doc = """Fraction of the next motion, at least 0 and below 1, for measure pathFraction."""
+    )
+
+    double wandelbots:nova:cr:atTrigger:timeSeconds = 0 (
+        customData = {
+            string apiName = "timeSeconds"
+        }
+
+        doc = """Time along the motion in seconds, for measure time."""
+    )
+}
+
+class "WandelbotsNOVACRMotionSettingsAPI" (
+    inherits = </APISchemaBase>
+    customData = {
+        token apiSchemaType = "singleApply"
+        string className = "CRMotionSettingsAPI"
+    }
+
+    doc = """Motion settings of a MoveCommand. Applied to a CommandRoutine it is the default for its moves. The two combine per attribute: a value that is not set on the move (negative, empty) is read from the routine."""
+) {
+    uniform int wandelbots:nova:cr:motionSettings:schemaVersion = 0 (
+        customData = {
+            string apiName = "schemaVersion"
+        }
+
+        doc = """Schema revision the values were written with; 0 = not authored."""
+    )
+
+    token wandelbots:nova:cr:motionSettings:blending = "" (
+        customData = {
+            string apiName = "blending"
+        }
+
+        doc = """Blending type. Open set, current examples: none, auto, position. Empty = not set."""
+    )
+
+    double wandelbots:nova:cr:motionSettings:blendingRadiusMillimeters = -1 (
+        customData = {
+            string apiName = "blendingRadiusMillimeters"
+        }
+
+        doc = """Blending radius in millimeters, for position blending; negative = not set."""
+    )
+
+    double wandelbots:nova:cr:motionSettings:blendingZonePercent = -1 (
+        customData = {
+            string apiName = "blendingZonePercent"
+        }
+
+        doc = """Blending zone in percent of the segment, for position blending; negative = not set."""
+    )
+
+    double wandelbots:nova:cr:motionSettings:blendingMinimumVelocityPercent = -1 (
+        customData = {
+            string apiName = "blendingMinimumVelocityPercent"
+        }
+
+        doc = """Minimum velocity in percent, for auto blending; negative = not set."""
+    )
+
+    double wandelbots:nova:cr:motionSettings:tcpVelocityMillimetersPerSecond = -1 (
+        customData = {
+            string apiName = "tcpVelocityMillimetersPerSecond"
+        }
+
+        doc = """TCP velocity in millimeters per second; negative = not set."""
+    )
+
+    double wandelbots:nova:cr:motionSettings:tcpAccelerationMillimetersPerSecondSquared = -1 (
+        customData = {
+            string apiName = "tcpAccelerationMillimetersPerSecondSquared"
+        }
+
+        doc = """TCP acceleration in millimeters per second squared; negative = not set."""
+    )
+
+    double wandelbots:nova:cr:motionSettings:tcpOrientationVelocityRadiansPerSecond = -1 (
+        customData = {
+            string apiName = "tcpOrientationVelocityRadiansPerSecond"
+        }
+
+        doc = """TCP orientation velocity in radians per second; negative = not set."""
+    )
+
+    double wandelbots:nova:cr:motionSettings:tcpOrientationAccelerationRadiansPerSecondSquared = -1 (
+        customData = {
+            string apiName = "tcpOrientationAccelerationRadiansPerSecondSquared"
+        }
+
+        doc = """TCP orientation acceleration in radians per second squared; negative = not set."""
+    )
+
+    double[] wandelbots:nova:cr:motionSettings:jointVelocityLimits = [] (
+        customData = {
+            string apiName = "jointVelocityLimits"
+        }
+
+        doc = """Velocity limit of each joint: radians per second for a revolute joint, millimeters per second for a linear joint; empty = not set."""
+    )
+
+    double[] wandelbots:nova:cr:motionSettings:jointAccelerationLimits = [] (
+        customData = {
+            string apiName = "jointAccelerationLimits"
+        }
+
+        doc = """Acceleration limit of each joint: radians per second squared for a revolute joint, millimeters per second squared for a linear joint; empty = not set."""
+    )
+
+    double wandelbots:nova:cr:motionSettings:jointVelocityScale = -1 (
+        customData = {
+            string apiName = "jointVelocityScale"
+        }
+
+        doc = """Joint velocity as a fraction of the robot's own limit, above 0 and at most 1; negative = not set."""
+    )
+
+    token wandelbots:nova:cr:motionSettings:collisionFree = "" (
+        allowedTokens = ["", "on", "off"]
+        customData = {
+            string apiName = "collisionFree"
+        }
+
+        doc = """on: plan the move collision-free. off: plan it as its motionType without a collision check. Empty = not set."""
+    )
+
+    token wandelbots:nova:cr:motionSettings:collisionFreeAlgorithm = "" (
+        customData = {
+            string apiName = "collisionFreeAlgorithm"
+        }
+
+        doc = """Planner used for a collision-free move. Open set, current examples: rrtConnect, midpointInsertion. Empty = the planner's default."""
+    )
 }

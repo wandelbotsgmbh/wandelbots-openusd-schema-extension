@@ -50,11 +50,11 @@ class SdfAssetPath;
 // MOTIONGROUPAPI                                                             //
 // -------------------------------------------------------------------------- //
 
-/// \class WandelbotsNOVAMotionGroupAPI
+/// \class WandelbotsNOVASchemaMotionGroupAPI
 ///
 /// Defines a connector to NOVA motion group api.
 ///
-class WandelbotsNOVAMotionGroupAPI : public UsdAPISchemaBase
+class WandelbotsNOVASchemaMotionGroupAPI : public UsdAPISchemaBase
 {
 public:
     /// Compile time constant representing what kind of schema this class is.
@@ -62,26 +62,26 @@ public:
     /// \sa UsdSchemaKind
     static const UsdSchemaKind schemaKind = UsdSchemaKind::SingleApplyAPI;
 
-    /// Construct a WandelbotsNOVAMotionGroupAPI on UsdPrim \p prim .
-    /// Equivalent to WandelbotsNOVAMotionGroupAPI::Get(prim.GetStage(), prim.GetPath())
+    /// Construct a WandelbotsNOVASchemaMotionGroupAPI on UsdPrim \p prim .
+    /// Equivalent to WandelbotsNOVASchemaMotionGroupAPI::Get(prim.GetStage(), prim.GetPath())
     /// for a \em valid \p prim, but will not immediately throw an error for
     /// an invalid \p prim
-    explicit WandelbotsNOVAMotionGroupAPI(const UsdPrim& prim=UsdPrim())
+    explicit WandelbotsNOVASchemaMotionGroupAPI(const UsdPrim& prim=UsdPrim())
         : UsdAPISchemaBase(prim)
     {
     }
 
-    /// Construct a WandelbotsNOVAMotionGroupAPI on the prim held by \p schemaObj .
-    /// Should be preferred over WandelbotsNOVAMotionGroupAPI(schemaObj.GetPrim()),
+    /// Construct a WandelbotsNOVASchemaMotionGroupAPI on the prim held by \p schemaObj .
+    /// Should be preferred over WandelbotsNOVASchemaMotionGroupAPI(schemaObj.GetPrim()),
     /// as it preserves SchemaBase state.
-    explicit WandelbotsNOVAMotionGroupAPI(const UsdSchemaBase& schemaObj)
+    explicit WandelbotsNOVASchemaMotionGroupAPI(const UsdSchemaBase& schemaObj)
         : UsdAPISchemaBase(schemaObj)
     {
     }
 
     /// Destructor.
     WANDELBOTSNOVASCHEMA_API
-    virtual ~WandelbotsNOVAMotionGroupAPI();
+    virtual ~WandelbotsNOVASchemaMotionGroupAPI();
 
     /// Return a vector of names of all pre-declared attributes for this schema
     /// class and all its ancestor classes.  Does not include attributes that
@@ -90,17 +90,17 @@ public:
     static const TfTokenVector &
     GetSchemaAttributeNames(bool includeInherited=true);
 
-    /// Return a WandelbotsNOVAMotionGroupAPI holding the prim adhering to this
+    /// Return a WandelbotsNOVASchemaMotionGroupAPI holding the prim adhering to this
     /// schema at \p path on \p stage.  If no prim exists at \p path on
     /// \p stage, or if the prim at that path does not adhere to this schema,
     /// return an invalid schema object.  This is shorthand for the following:
     ///
     /// \code
-    /// WandelbotsNOVAMotionGroupAPI(stage->GetPrimAtPath(path));
+    /// WandelbotsNOVASchemaMotionGroupAPI(stage->GetPrimAtPath(path));
     /// \endcode
     ///
     WANDELBOTSNOVASCHEMA_API
-    static WandelbotsNOVAMotionGroupAPI
+    static WandelbotsNOVASchemaMotionGroupAPI
     Get(const UsdStagePtr &stage, const SdfPath &path);
 
 
@@ -128,8 +128,8 @@ public:
     /// This information is stored by adding "MotionGroupAPI" to the 
     /// token-valued, listOp metadata \em apiSchemas on the prim.
     /// 
-    /// \return A valid WandelbotsNOVAMotionGroupAPI object is returned upon success. 
-    /// An invalid (or empty) WandelbotsNOVAMotionGroupAPI object is returned upon 
+    /// \return A valid WandelbotsNOVASchemaMotionGroupAPI object is returned upon success. 
+    /// An invalid (or empty) WandelbotsNOVASchemaMotionGroupAPI object is returned upon 
     /// failure. See \ref UsdPrim::ApplyAPI() for conditions 
     /// resulting in failure. 
     /// 
@@ -140,7 +140,7 @@ public:
     /// \sa UsdPrim::RemoveAPI()
     ///
     WANDELBOTSNOVASCHEMA_API
-    static WandelbotsNOVAMotionGroupAPI 
+    static WandelbotsNOVASchemaMotionGroupAPI 
     Apply(const UsdPrim &prim);
 
 protected:
@@ -161,28 +161,6 @@ private:
     // override SchemaBase virtuals.
     WANDELBOTSNOVASCHEMA_API
     const TfType &_GetTfType() const override;
-
-public:
-    // --------------------------------------------------------------------- //
-    // ENABLED 
-    // --------------------------------------------------------------------- //
-    /// Defines if the motion group should connect once the simulation is running.
-    ///
-    /// | ||
-    /// | -- | -- |
-    /// | Declaration | `bool wandelbots:nova:motionGroup:enabled = 1` |
-    /// | C++ Type | bool |
-    /// | \ref Usd_Datatypes "Usd Type" | SdfValueTypeNames->Bool |
-    WANDELBOTSNOVASCHEMA_API
-    UsdAttribute GetEnabledAttr() const;
-
-    /// See GetEnabledAttr(), and also 
-    /// \ref Usd_Create_Or_Get_Property for when to use Get vs Create.
-    /// If specified, author \p defaultValue as the attribute's default,
-    /// sparsely (when it makes sense to do so) if \p writeSparsely is \c true -
-    /// the default for \p writeSparsely is \c false.
-    WANDELBOTSNOVASCHEMA_API
-    UsdAttribute CreateEnabledAttr(VtValue const &defaultValue = VtValue(), bool writeSparsely=false) const;
 
 public:
     // --------------------------------------------------------------------- //
@@ -337,6 +315,28 @@ public:
     /// the default for \p writeSparsely is \c false.
     WANDELBOTSNOVASCHEMA_API
     UsdAttribute CreateExternalJointStreamAttr(VtValue const &defaultValue = VtValue(), bool writeSparsely=false) const;
+
+public:
+    // --------------------------------------------------------------------- //
+    // ENABLED 
+    // --------------------------------------------------------------------- //
+    /// Defines if the motion group should connect once the simulation is running.
+    ///
+    /// | ||
+    /// | -- | -- |
+    /// | Declaration | `bool wandelbots:nova:motionGroup:enabled = 1` |
+    /// | C++ Type | bool |
+    /// | \ref Usd_Datatypes "Usd Type" | SdfValueTypeNames->Bool |
+    WANDELBOTSNOVASCHEMA_API
+    UsdAttribute GetEnabledAttr() const;
+
+    /// See GetEnabledAttr(), and also 
+    /// \ref Usd_Create_Or_Get_Property for when to use Get vs Create.
+    /// If specified, author \p defaultValue as the attribute's default,
+    /// sparsely (when it makes sense to do so) if \p writeSparsely is \c true -
+    /// the default for \p writeSparsely is \c false.
+    WANDELBOTSNOVASCHEMA_API
+    UsdAttribute CreateEnabledAttr(VtValue const &defaultValue = VtValue(), bool writeSparsely=false) const;
 
 public:
     // ===================================================================== //
